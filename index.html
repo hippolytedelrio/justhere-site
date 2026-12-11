@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustHere — les commerçants de votre quartier, livrés à vélo</title>
+<meta name="description" content="Commandez chez les commerçants près de chez vous, au même prix qu'en boutique. Retrait en magasin ou livraison à vélo partout dans Paris.">
+<meta name="theme-color" content="#FAF7F3">
+<meta name="apple-itunes-app" content="app-id=6751124246">
+<link rel="canonical" href="https://justhere.io/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="JustHere">
+<meta property="og:title" content="JustHere — les commerçants de votre quartier">
+<meta property="og:description" content="Commandez chez les boutiques près de chez vous, au même prix qu'en magasin. Retrait ou livraison à vélo dans Paris.">
+<meta property="og:url" content="https://justhere.io/">
+<meta property="og:image" content="https://justhere.io/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"JustHere","url":"https://justhere.io/","logo":"https://justhere.io/img/icone-512.png"}</script>
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <nav class="conteneur" aria-label="Navigation principale">
+    <a class="logo" href="./" aria-label="JustHere, accueil"><img src="img/logo.png" alt="JustHere" width="106" height="34"></a>
+    <ul class="menu">
+      <li><a href="#comment">Comment ça marche</a></li>
+      <li><a href="#carte-commerces">La carte</a></li>
+      <li><a href="#commercants">Commerçants</a></li>
+      <li><a href="#livreurs">Livreurs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="bouton bouton-orange" href="app/">Télécharger l'app</a>
+  </nav>
+</header>
+
+<main id="contenu">
+
+<section class="conteneur hero">
+  <div class="hero-texte">
+    <span class="pastille"><span class="point" aria-hidden="true"></span>Disponible à Paris<span id="pastille-nb" hidden>&nbsp;· <b></b> commerces</span></span>
+    <h1>Redonnons vie aux commerces de votre quartier.</h1>
+    <p class="chapo">Commandez chez les boutiques près de chez vous, au même prix qu'en magasin. Passez récupérer votre commande, ou faites-vous livrer à vélo partout dans Paris.</p>
+    <div class="stores">
+      <a class="store" href="https://apps.apple.com/fr/app/id6751124246" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>
+        <span><small>Télécharger sur</small><strong>l'App Store</strong></span>
+      </a>
+      <div class="qr-mini"><img src="img/qr-app.svg" alt="QR code pour télécharger l'app JustHere" width="56" height="56"><span>Sur ordinateur ?<br>Scannez pour l'installer</span></div>
+    </div>
+    <p class="store-bientot">Version Android bientôt disponible.</p>
+    <ul class="garanties">
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Même prix qu'en boutique</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Paiement sécurisé</li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Livreur suivi en direct</li>
+    </ul>
+  </div>
+
+  <div class="hero-visuel" aria-hidden="true">
+    <div class="telephone">
+      <div class="ecran">
+        <div class="ecran-contenu">
+          <div class="ecran-haut">
+            <div><small>Livrer à</small><b>Paris 11e</b></div>
+            <span class="rond"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A140F" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+          </div>
+          <div class="ecran-recherche"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A5E41" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Rechercher un commerce ou un article</div>
+          <div class="ecran-puces"><span>Tout</span><span>Livraison</span><span>Retrait</span></div>
+          <div class="ecran-titre">Les commerçants à côté de chez vous</div>
+          <div id="ecran-commerces">
+            <div class="ecran-carte" style="margin-bottom:12px"><div class="ecran-banniere"></div><div><b>Atelier lumière</b><small>Livraison · Retrait</small></div></div>
+            <div class="ecran-carte"><div class="ecran-banniere" style="background-color:#E4E9D6"></div><div><b>La grande librairie de Paris</b><small>Livraison · Retrait</small></div></div>
+          </div>
+        </div>
+        <div class="ecran-onglets">
+          <span class="actif"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ED7826" stroke-width="2"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Accueil</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A4E" stroke-width="2"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>Carte</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A4E" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>Commandes</span>
+          <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B5A4E" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</span>
+        </div>
+      </div>
+    </div>
+    <div class="bulle bulle-livreur">
+      <span class="icone"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A8480B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9 8 6H6M15 9l-3 8h-6.5"/></svg></span>
+      <span><b>Votre livreur arrive</b><small>En direct sur la carte</small></span>
+    </div>
+    <div class="bulle bulle-prix">Zéro commission pour vous</div>
+  </div>
+</section>
+
+<section class="chiffres" aria-label="Nos engagements">
+  <div class="conteneur">
+    <div class="promesse">
+      <span class="icone" style="background:#FDEBDD"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A8480B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12 12 20l-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>
+      <div><h3>Même prix qu'en boutique</h3><p>Zéro commission sur vos achats : les prix sont ceux du commerçant, sans frais cachés.</p></div>
+    </div>
+    <div class="promesse">
+      <span class="icone" style="background:#E6F4EA"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E7A3C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 9h6l3.5 8M9 9 8 6H6M15 9l-3 8h-6.5"/></svg></span>
+      <div><h3>Livré à vélo dans Paris</h3><p>Nos coursiers livrent dans tout Paris, et jusqu'à 1 km autour de chaque boutique.</p></div>
+    </div>
+    <div class="promesse">
+      <span class="icone" style="background:#E7F0FB"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FA8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <div><h3>Suivi en direct</h3><p>Suivez votre livreur sur la carte, de la boutique jusqu'à votre porte.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="comment" class="conteneur section">
+  <div class="entete-section">
+    <span class="surtitre">Comment ça marche</span>
+    <h2>Acheter local, sans détour.</h2>
+  </div>
+  <ol class="etapes">
+    <li class="etape"><span class="numero" aria-hidden="true">1</span><h3>Trouvez un commerce</h3><p>Découvrez les boutiques autour de chez vous, sur la liste ou sur la carte.</p></li>
+    <li class="etape"><span class="numero" aria-hidden="true">2</span><h3>Commandez en quelques secondes</h3><p>Ajoutez vos articles au panier et payez en ligne, en toute sécurité.</p></li>
+    <li class="etape"><span class="numero" aria-hidden="true">3</span><h3>Retrait ou livraison</h3><p>Passez la récupérer en boutique, ou recevez-la chez vous, livrée à vélo.</p></li>
+  </ol>
+</section>
+
+<section id="carte-commerces" class="bloc-carte">
+  <div class="conteneur section">
+    <div class="carte-texte">
+      <span class="surtitre">La carte</span>
+      <h2>Les commerçants à côté de chez vous.</h2>
+      <p class="compteur" id="compteur" hidden><strong id="nb-commerces"></strong><span id="nb-commerces-texte">commerces déjà sur JustHere</span></p>
+      <p>Nous livrons dans tout Paris, et jusqu'à 1 km autour de chaque boutique. En dehors de la zone, le retrait en boutique reste toujours possible.</p>
+      <ul class="legende">
+        <li><span class="trait-zone" aria-hidden="true"></span>Zone de livraison : Paris</li>
+        <li><span class="point-commerce" aria-hidden="true"></span>Un commerce JustHere</li>
+      </ul>
+      <form class="mini-form" data-type="ville" novalidate>
+        <label for="ville-email">Pas encore dans votre ville ?</label>
+        <div class="ligne-saisie">
+          <input id="ville-email" name="contact" type="email" autocomplete="email" placeholder="Votre e-mail" required>
+          <input class="pot-de-miel" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="bouton bouton-noir" type="submit">Prévenez-moi</button>
+        </div>
+        <p class="message-form" role="status"></p>
+      </form>
+    </div>
+    <div class="carte-cadre">
+      <div id="carte" role="region" aria-label="Carte des commerces JustHere à Paris"></div>
+      <div class="carte-note"><span>Touchez un commerce pour le voir.</span><span>© <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> · © <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a> · © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="commercants" class="commercants">
+  <div class="conteneur section">
+    <div class="commercants-texte">
+      <span class="surtitre">Vous êtes commerçant ?</span>
+      <h2>Ouvrez votre boutique sur JustHere en 5 minutes.</h2>
+      <p>Les clients du quartier commandent chez vous depuis l'app. Vous préparez la commande : ils passent la chercher, ou nos coursiers à vélo-cargo la livrent dans la journée.</p>
+      <ul class="coches">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ED7826" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Vos produits, vos prix, vos horaires : vous gardez la main sur votre stock.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ED7826" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Retrait en boutique ou livraison à vélo, au choix.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ED7826" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Paiement en ligne sécurisé par Stripe, versé sur votre compte.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ED7826" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Une app dédiée, JustHere Vendor, pour suivre vos commandes.</li>
+      </ul>
+      <div class="stores">
+        <a class="bouton bouton-contour" href="https://apps.apple.com/fr/app/id6752488877" rel="noopener">Télécharger JustHere Vendor</a>
+      </div>
+    </div>
+    <form class="formulaire" data-type="commercant" novalidate>
+      <div><h3>Parlez-nous de votre commerce</h3><p class="aide">On vous rappelle pour tout mettre en place avec vous.</p></div>
+      <label class="champ">Nom du commerce<input name="commerce" type="text" autocomplete="organization" placeholder="Ex. : Épicerie du Marché" required maxlength="120"></label>
+      <label class="champ">Arrondissement ou ville<input name="ville" type="text" placeholder="Ex. : Paris 11e" maxlength="120"></label>
+      <label class="champ">E-mail ou téléphone<input name="contact" type="text" autocomplete="email" placeholder="Pour vous recontacter" required maxlength="160"></label>
+      <input class="pot-de-miel" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="bouton bouton-orange" type="submit">Être rappelé</button>
+      <p class="message-form" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="livreurs" class="livreurs">
+  <div class="conteneur section">
+    <div class="livreurs-texte">
+      <span class="surtitre">Livreurs</span>
+      <h2>Livrez à vélo, dans votre quartier.</h2>
+      <p>Rejoignez les coursiers JustHere : acceptez les livraisons proches de vous, suivez l'itinéraire dans l'app, et faites vivre les commerces de Paris.</p>
+      <ul class="coches">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8480B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Vous choisissez les courses que vous acceptez.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8480B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Itinéraire et suivi dans l'app JustHere Livreur.</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8480B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Des livraisons courtes, dans Paris.</li>
+      </ul>
+    </div>
+    <form class="formulaire" data-type="livreur" novalidate>
+      <div><h3>Devenir livreur</h3><p class="aide">Laissez vos coordonnées, on vous recontacte.</p></div>
+      <label class="champ">Prénom et nom<input name="nom" type="text" autocomplete="name" required maxlength="120"></label>
+      <label class="champ">Quartier où vous roulez<input name="ville" type="text" placeholder="Ex. : Paris 18e" maxlength="120"></label>
+      <label class="champ">E-mail ou téléphone<input name="contact" type="text" autocomplete="email" required maxlength="160"></label>
+      <input class="pot-de-miel" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="bouton bouton-noir" type="submit">Je veux livrer</button>
+      <p class="message-form" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="faq" class="conteneur section faq">
+  <div class="entete-section">
+    <span class="surtitre">Questions fréquentes</span>
+    <h2>On vous répond.</h2>
+  </div>
+  <div class="questions">
+    <details open><summary>Les prix sont-ils plus chers qu'en boutique ?</summary><p>Non. Les prix sont fixés par le commerçant : ce sont les mêmes qu'en magasin, sans commission ajoutée.</p></details>
+    <details><summary>Où livrez-vous ?</summary><p>Dans tout Paris, et jusqu'à 1 km autour de chaque boutique. Ailleurs, vous pouvez choisir le retrait en boutique.</p></details>
+    <details><summary>Combien coûte la livraison ?</summary><p id="faq-livraison">Les frais de livraison éventuels s'affichent toujours dans le panier, avant le paiement.</p></details>
+    <details><summary>Comment suivre ma commande ?</summary><p>Dans l'app, onglet Commandes : vous voyez l'avancement et, pendant la livraison, la position de votre livreur en direct.</p></details>
+    <details><summary>Je suis commerçant, comment rejoindre JustHere ?</summary><p>Téléchargez l'app JustHere Vendor : l'inscription se fait en 3 étapes, environ 5 minutes. Vous pouvez aussi <a href="#commercants">laisser vos coordonnées</a>, on vous rappelle.</p></details>
+    <details><summary>Le paiement est-il sécurisé ?</summary><p>Oui. Les paiements passent par Stripe : JustHere ne voit jamais votre numéro de carte.</p></details>
+    <details><summary>Une question sur une commande ?</summary><p>Écrivez-nous depuis la page <a href="aide/">Aide et contact</a>, on vous répond rapidement.</p></details>
+  </div>
+</section>
+
+<section id="telecharger" class="bandeau">
+  <div class="bandeau-boite">
+    <div class="bandeau-texte">
+      <h2>Vos commerçants vous attendent.</h2>
+      <p>Téléchargez JustHere et commandez dans votre quartier dès aujourd'hui.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/fr/app/id6751124246" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>
+          <span><small>Télécharger sur</small><strong>l'App Store</strong></span>
+        </a>
+      </div>
+    </div>
+    <div class="qr-grand"><img src="img/qr-app.svg" alt="QR code pour télécharger l'app JustHere" width="150" height="150"><span>Scannez avec votre téléphone</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div class="pied-haut">
+      <div class="pied-marque">
+        <img src="img/logo.png" alt="JustHere" width="100" height="32">
+        <p>Les commerçants de votre quartier, en retrait ou livrés à vélo.</p>
+      </div>
+      <nav class="pied-colonnes" aria-label="Liens du pied de page">
+        <ul><li class="titre">JustHere</li><li><a href="#comment">Comment ça marche</a></li><li><a href="#carte-commerces">La carte</a></li><li><a href="#faq">FAQ</a></li></ul>
+        <ul><li class="titre">Nous rejoindre</li><li><a href="#commercants">Commerçants</a></li><li><a href="#livreurs">Livreurs</a></li></ul>
+        <ul><li class="titre">Aide et légal</li><li><a href="aide/">Aide et contact</a></li><li><a href="confidentialite/">Confidentialité</a></li><li><a href="conditions/">Conditions générales</a></li><li><a href="mentions-legales/">Mentions légales</a></li></ul>
+      </nav>
+    </div>
+    <div class="pied-bas"><span>© 2026 JustHere</span><span>Fait à Paris</span></div>
+  </div>
+</footer>
+
+<script src="vendor/maplibre-gl.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

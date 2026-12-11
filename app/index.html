@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Télécharger JustHere</title>
+<meta name="description" content="Téléchargez l'app JustHere pour commander chez les commerçants de votre quartier.">
+<meta name="theme-color" content="#FAF7F3">
+<meta name="apple-itunes-app" content="app-id=6751124246">
+<link rel="canonical" href="https://justhere.io/app/">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/site.css">
+<script>
+  // Sur iPhone et iPad, on ouvre directement la fiche App Store.
+  (function () {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (ios) location.replace('https://apps.apple.com/fr/app/id6751124246');
+  })();
+</script>
+</head>
+<body>
+<main class="conteneur page-texte" style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
+  <a href="../"><img src="../img/logo.png" alt="JustHere" width="125" height="40" style="height:40px;width:auto"></a>
+  <h1>Téléchargez JustHere</h1>
+  <p class="maj" style="margin:0">Les commerçants de votre quartier, en retrait ou livrés à vélo.</p>
+  <a class="store" href="https://apps.apple.com/fr/app/id6751124246" rel="noopener">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg>
+    <span style="text-align:left"><small>Télécharger sur</small><strong>l'App Store</strong></span>
+  </a>
+  <p class="store-bientot">Version Android bientôt disponible.</p>
+  <div class="qr-grand" style="border:1px solid #EDE5DC"><img src="../img/qr-app.svg" alt="QR code pour télécharger l'app JustHere" width="150" height="150"><span>Sur ordinateur ? Scannez avec votre iPhone.</span></div>
+  <a href="../">← Retour au site</a>
+</main>
+</body>
+</html>
